@@ -9,6 +9,7 @@ import ReviewsSection from '../components/home/ReviewsSection.astro';
 import FinalCta from '../components/home/FinalCta.astro';
 import Page from '../layouts/Page.astro';
 import { site } from '../config/site';
+import { googleReviewsForCarousel } from '../data/google-reviews';
 import { features, hero } from '../data/home';
 
 const heroImage = (
@@ -27,7 +28,10 @@ const ctaImage = (
 
     <ValuesSection title="What Sets Us Apart" items={features} image={officeImage} />
 
-    <ReviewsSection title="What Our Patients Say" reviewUrl={site.googleReviewUrl} />
+    <ReviewsSection
+        title="What Our Patients Say"
+        reviewUrl={site.googleReviewUrl}
+        reviews={googleReviewsForCarousel} />
 
     <FinalCta
         title="Ready for a better smile?"

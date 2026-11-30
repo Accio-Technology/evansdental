@@ -1,16 +1,21 @@
 ---
+import ReviewCarousel from '@common/components/ReviewCarousel.astro';
+import type { GoogleReview } from '@common/components/types';
+
 interface Props {
     title: string;
     reviewUrl: string;
+    reviews?: GoogleReview[];
 }
 
-const { title, reviewUrl } = Astro.props;
+const { title, reviewUrl, reviews = [] } = Astro.props;
 ---
 
 <section class="reviews" id="reviews">
     <div class="reviews-inner">
         <hr />
         <h1>{title}</h1>
+        {reviews.length > 0 && <ReviewCarousel reviews={reviews} label={title} />}
         <a class="btn btn-pill" href={reviewUrl} target="_blank" rel="noopener noreferrer">Leave a review</a>
     </div>
 </section>
@@ -39,8 +44,18 @@ const { title, reviewUrl } = Astro.props;
         margin-bottom: 40px;
         color: var(--brand-dark);
         font-family: var(--font-display);
-        font-size: 2.8rem;
+        font-size: 3.4rem;
         font-weight: 400;
+    }
+
+    .reviews-inner :global(.btn-pill) {
+        width: 30%;
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+    }
+
+    .reviews :global([data-review-carousel]) {
+        margin-bottom: 40px;
     }
 
     @media (max-width: 868px) {
@@ -49,7 +64,7 @@ const { title, reviewUrl } = Astro.props;
         }
 
         h1 {
-            font-size: 2.2rem;
+            font-size: 2.6rem;
         }
     }
 </style>

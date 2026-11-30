@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import type { GoogleReview } from "@common/components/types";
 
 const CID = process.env.GOOGLE_PLACES_CID;
 const API_KEY = process.env.TOOLZER_API_KEY ?? "";
@@ -38,9 +39,14 @@ async function writeReviewsAndAvatars(reviews: GoogleReview[], avatars: Response
       throw new Error(`Error fetching avatar from Google profile. Status: ${response.status}`);
     }
 
+    const image = reviews[index].image;
+    if (typeof image !== "string") {
+      throw new Error(`Missing avatar path for review ${index}`);
+    }
+
     const arrayBuffer = await response.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
-    return fs.writeFile(reviews[index].image, buffer);
+    return fs.writeFile(image, buffer);
   });
   writeTasks.push(fs.writeFile("src/assets/google-reviews.json", JSON.stringify(reviews, null, 2)))
   await Promise.all(writeTasks);
@@ -55,7 +61,7 @@ await run();
 
 type ToolzerReview = {
   rating: number;
-  text: string;
+  text: string | null;
   relative_time: string;
   author: {
     name: string;
@@ -80,12 +86,4 @@ type ToolzerResponseDetails = {
 type ToolzerResponse = {
   data: ToolzerData;
   details: ToolzerResponseDetails;
-};
-
-type GoogleReview = {
-  name: string;
-  image: string;
-  rating: number;
-  reviewText: string;
-  relativeTime: string;
 };
