@@ -27,7 +27,7 @@ export const site: EvansDentalConfig = {
     'General dentist serving Northern Virginia, including Chantilly, Fairfax, Centreville, South Riding, Herndon, Sterling, Ashburn, Fair Oaks, and Brambleton.',
   themeColor: '#6EA670',
   contact: {
-    email: 'joseph@acciotechnology.com',
+    email: 'drjevansoffice@gmail.com',
     phone: '(703) 378-1010',
     address: '4501 Daly Drive Suite 310, Chantilly, VA 20151',
     hours: 'Mon–Thu 8am–3pm · Fri by appointment · Sat–Sun closed',
