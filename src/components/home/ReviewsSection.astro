@@ -67,4 +67,10 @@ const { title, reviewUrl, reviews = [] } = Astro.props;
             font-size: 2.6rem;
         }
     }
+
+    @media (max-width: 868px) and (orientation: portrait) {
+        .reviews-inner :global(.btn-pill) {
+            width: 50%;
+        }
+    }
 </style>
