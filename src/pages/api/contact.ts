@@ -144,7 +144,7 @@ export const POST: APIRoute = async ({ request }) => {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      from: `${site.name} <info@acciotechnology.com>`,
+      from: `${site.name} <info@evansdentalnova.com>`,
       to: [destination],
       reply_to: email,
       subject: DEFAULT_SUBJECT,
